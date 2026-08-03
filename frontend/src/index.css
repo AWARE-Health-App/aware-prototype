@@ -1,0 +1,82 @@
+/*
+ * AWARE Health — Global Styles
+ * TailwindCSS v4: single @import replaces the old @tailwind base/components/utilities directives.
+ * Custom design tokens are defined in @theme {}.
+ */
+@import "tailwindcss";
+
+@theme {
+  /* ─── Brand Color Palette ─────────────────────────────────────────────── */
+  --color-brand-950: #0a0f1e;
+  --color-brand-900: #0d1529;
+  --color-brand-800: #111d3d;
+  --color-brand-700: #162554;
+  --color-brand-600: #1e3a8a;
+  --color-brand-500: #2563eb;
+  --color-brand-400: #3b82f6;
+  --color-brand-300: #93c5fd;
+  --color-brand-200: #bfdbfe;
+  --color-brand-100: #dbeafe;
+
+  /* ─── Risk Severity Colors ────────────────────────────────────────────── */
+  --color-risk-low:    #10b981; /* emerald-500 */
+  --color-risk-medium: #f59e0b; /* amber-500   */
+  --color-risk-high:   #ef4444; /* red-500     */
+
+  /* ─── Alert Level Colors ──────────────────────────────────────────────── */
+  --color-alert-none:      #6b7280; /* gray-500    */
+  --color-alert-watch:     #f59e0b; /* amber-500   */
+  --color-alert-warning:   #ef4444; /* red-500     */
+  --color-alert-emergency: #7c3aed; /* violet-600  */
+
+  /* ─── Surface Colors (dark theme base) ───────────────────────────────── */
+  --color-surface-base:    #0a0f1e;
+  --color-surface-elevated:#111d3d;
+  --color-surface-card:    #162554;
+  --color-surface-border:  rgba(59, 130, 246, 0.2);
+
+  /* ─── Typography ──────────────────────────────────────────────────────── */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* ─── Google Fonts ─────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* ─── Base Reset ───────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-surface-base);
+  color: #e2e8f0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Leaflet Map Overrides ────────────────────────────────────────────── */
+.leaflet-container {
+  background: #0d1529 !important;
+  font-family: var(--font-sans) !important;
+}
+
+.leaflet-tile-pane {
+  filter: brightness(0.85) saturate(0.9) hue-rotate(200deg);
+}
+
+/* ─── Scrollbar Styling ────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track { background: var(--color-brand-900); }
+::-webkit-scrollbar-thumb { background: var(--color-brand-600); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-brand-500); }

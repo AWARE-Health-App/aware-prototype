@@ -1,0 +1,22 @@
+# =============================================================================
+# AWARE Health Backend — Python Dependencies
+# Pin minor versions tightly: FastAPI 0.x minor releases can include breaking changes.
+# =============================================================================
+
+# --- Core Web Framework ---
+fastapi[standard]>=0.141.0,<0.142.0   # BFF framework; [standard] includes uvicorn extras
+uvicorn[standard]>=0.30.0             # ASGI server with websocket support
+
+# --- Configuration ---
+pydantic-settings>=2.4.0              # BaseSettings for env-var driven config
+python-dotenv>=1.0.0                  # .env file loading
+
+# --- AWS / S3 ---
+boto3>=1.35.0                         # AWS SDK; endpoint switchable via AWS_ENDPOINT_URL
+
+# --- HTTP Client (for future downstream API calls) ---
+httpx>=0.27.0                         # Async HTTP client; used in tests and future integrations
+
+# --- Dev / Testing (not installed in prod image — separate stage TBD) ---
+pytest>=8.0.0
+pytest-asyncio>=0.24.0
