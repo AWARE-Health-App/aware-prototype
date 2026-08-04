@@ -58,36 +58,67 @@ class ForecastService:
                 Bucket=self._bucket,
                 Prefix=FORECAST_PREFIX,
             )
-        except ClientError as exc:
-            logger.error("S3 list_objects_v2 failed: %s", exc)
-            raise
+            items: list[ForecastListItem] = []
+            for obj in response.get("Contents", []):
+                key: str = obj["Key"]
+                filename = key.removeprefix(FORECAST_PREFIX)
+
+                if not filename.endswith(".json"):
+                    continue  # Skip non-JSON keys
+
+                country_prefix = filename.split("_")[0] if "_" in filename else filename
+                if country_filter and country_prefix.upper() != country_filter.upper():
+                    continue
+
+                items.append(
+                    ForecastListItem(
+                        key=key,
+                        country_prefix=country_prefix,
+                        filename=filename,
+                        size_bytes=obj["Size"],
+                        last_modified=obj["LastModified"],
+                    )
+                )
+            logger.info("list_forecasts returning %d items from S3", len(items))
+            return items
+        except Exception as exc:
+            logger.warning("S3 list_objects_v2 failed (%s), falling back to local filesystem", exc)
+            return await self._list_forecasts_local(country_filter)
+
+    async def _list_forecasts_local(
+        self, country_filter: str | None = None
+    ) -> list[ForecastListItem]:
+        from pathlib import Path
+        # Look for data/forecasts directory relative to current working directory or backend root
+        possible_paths = [
+            Path("data/forecasts"),
+            Path("../data/forecasts"),
+            Path(__file__).resolve().parents[3] / "data" / "forecasts",
+        ]
+        data_dir = next((p for p in possible_paths if p.is_dir()), None)
+        if not data_dir:
+            logger.error("Local data directory not found in possible paths: %s", possible_paths)
+            return []
 
         items: list[ForecastListItem] = []
-        for obj in response.get("Contents", []):
-            key: str = obj["Key"]
-            filename = key.removeprefix(FORECAST_PREFIX)
-
-            if not filename.endswith(".json"):
-                continue  # Skip non-JSON keys
-
-            # Extract country prefix from filename pattern: COUNTRY_DATEKEY.json
+        for p in data_dir.glob("*.json"):
+            filename = p.name
             country_prefix = filename.split("_")[0] if "_" in filename else filename
-
-            # Apply optional country filter
             if country_filter and country_prefix.upper() != country_filter.upper():
                 continue
 
+            stat = p.stat()
+            mtime = datetime.fromtimestamp(stat.st_mtime, tz=timezone.utc)
             items.append(
                 ForecastListItem(
-                    key=key,
+                    key=f"{FORECAST_PREFIX}{filename}",
                     country_prefix=country_prefix,
                     filename=filename,
-                    size_bytes=obj["Size"],
-                    last_modified=obj["LastModified"],
+                    size_bytes=stat.st_size,
+                    last_modified=mtime,
                 )
             )
-
-        logger.info("list_forecasts returning %d items", len(items))
+        logger.info("list_forecasts returning %d items from local filesystem (%s)", len(items), data_dir)
         return items
 
     async def get_forecast(
@@ -96,37 +127,46 @@ class ForecastService:
         issue_date: str,
     ) -> ForecastDocument | None:
         """
-        Fetch and parse a specific forecast document from S3.
-
-        The S3 key is constructed as: forecasts/{COUNTRY}_{issue_date}.json
-
-        Args:
-            country:    Country code (e.g. 'VN', 'TW') — case-insensitive.
-            issue_date: Issue date string (e.g. '2026-W31', '2014-09-01').
-
-        Returns:
-            Parsed ForecastDocument, or None if the key does not exist.
+        Fetch and parse a specific forecast document from S3 or local filesystem.
         """
         key = f"{FORECAST_PREFIX}{country.upper()}_{issue_date}.json"
-        logger.info("Fetching forecast from S3: bucket=%s, key=%s", self._bucket, key)
+        logger.info("Fetching forecast: bucket=%s, key=%s", self._bucket, key)
 
         try:
             response = self._s3.get_object(Bucket=self._bucket, Key=key)
             raw_bytes = response["Body"].read()
+            raw_json = json.loads(raw_bytes)
+            return ForecastDocument.model_validate(raw_json)
         except ClientError as exc:
             error_code = exc.response["Error"]["Code"]
             if error_code in ("NoSuchKey", "404"):
-                logger.warning("Forecast not found: %s", key)
-                return None
-            logger.error("S3 get_object failed for key=%s: %s", key, exc)
-            raise
+                logger.warning("Forecast not found in S3: %s", key)
+                return await self._get_forecast_local(country, issue_date)
+            logger.warning("S3 error (%s), attempting local fallback", exc)
+            return await self._get_forecast_local(country, issue_date)
+        except Exception as exc:
+            logger.warning("S3 connection error (%s), attempting local fallback", exc)
+            return await self._get_forecast_local(country, issue_date)
+
+    async def _get_forecast_local(
+        self, country: str, issue_date: str
+    ) -> ForecastDocument | None:
+        from pathlib import Path
+        filename = f"{country.upper()}_{issue_date}.json"
+        possible_paths = [
+            Path("data/forecasts") / filename,
+            Path("../data/forecasts") / filename,
+            Path(__file__).resolve().parents[3] / "data" / "forecasts" / filename,
+        ]
+        target_file = next((p for p in possible_paths if p.is_file()), None)
+        if not target_file:
+            logger.warning("Local forecast file not found: %s", filename)
+            return None
 
         try:
-            raw_json = json.loads(raw_bytes)
-            # Parse and validate against Pydantic schema
-            document = ForecastDocument.model_validate(raw_json)
+            raw_text = target_file.read_text(encoding="utf-8")
+            raw_json = json.loads(raw_text)
+            return ForecastDocument.model_validate(raw_json)
         except Exception as exc:
-            logger.error("Failed to parse forecast JSON for key=%s: %s", key, exc)
+            logger.error("Failed to parse local forecast file %s: %s", target_file, exc)
             raise
-
-        return document

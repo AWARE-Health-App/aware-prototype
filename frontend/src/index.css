@@ -1,57 +1,66 @@
 /*
  * AWARE Health — Global Styles
- * TailwindCSS v4: single @import replaces the old @tailwind base/components/utilities directives.
- * Custom design tokens are defined in @theme {}.
+ * TailwindCSS v4: @import "tailwindcss" must come BEFORE other @imports.
+ * Google Fonts: loaded via <link> in index.html to avoid PostCSS ordering issues.
  */
 @import "tailwindcss";
 
 @theme {
-  /* ─── Brand Color Palette ─────────────────────────────────────────────── */
-  --color-brand-950: #0a0f1e;
-  --color-brand-900: #0d1529;
-  --color-brand-800: #111d3d;
-  --color-brand-700: #162554;
-  --color-brand-600: #1e3a8a;
-  --color-brand-500: #2563eb;
-  --color-brand-400: #3b82f6;
-  --color-brand-300: #93c5fd;
-  --color-brand-200: #bfdbfe;
+  /* ─── Brand Palette ──────────────────────────────────────────────────────── */
+  --color-brand-950: #030712;
+  --color-brand-900: #050a14;
+  --color-brand-800: #0a1220;
+  --color-brand-700: #0f1a2e;
+  --color-brand-600: #162040;
+  --color-brand-500: #1e3a8a;
+  --color-brand-400: #2563eb;
+  --color-brand-300: #60a5fa;
+  --color-brand-200: #93c5fd;
   --color-brand-100: #dbeafe;
 
-  /* ─── Risk Severity Colors ────────────────────────────────────────────── */
-  --color-risk-low:    #10b981; /* emerald-500 */
-  --color-risk-medium: #f59e0b; /* amber-500   */
-  --color-risk-high:   #ef4444; /* red-500     */
+  /* ─── Teal Accent (primary data color) ──────────────────────────────────── */
+  --color-teal-600: #0d9488;
+  --color-teal-500: #14b8a6;
+  --color-teal-400: #2dd4bf;
+  --color-teal-300: #5eead4;
+  --color-teal-200: #99f6e4;
 
-  /* ─── Alert Level Colors ──────────────────────────────────────────────── */
-  --color-alert-none:      #6b7280; /* gray-500    */
-  --color-alert-watch:     #f59e0b; /* amber-500   */
-  --color-alert-warning:   #ef4444; /* red-500     */
-  --color-alert-emergency: #7c3aed; /* violet-600  */
+  /* ─── Risk Severity ──────────────────────────────────────────────────────── */
+  --color-risk-low:       #10b981;
+  --color-risk-low-bg:    rgba(16, 185, 129, 0.12);
+  --color-risk-medium:    #f59e0b;
+  --color-risk-medium-bg: rgba(245, 158, 11, 0.12);
+  --color-risk-high:      #ef4444;
+  --color-risk-high-bg:   rgba(239, 68, 68, 0.12);
 
-  /* ─── Surface Colors (dark theme base) ───────────────────────────────── */
-  --color-surface-base:    #0a0f1e;
-  --color-surface-elevated:#111d3d;
-  --color-surface-card:    #162554;
-  --color-surface-border:  rgba(59, 130, 246, 0.2);
+  /* ─── Alert Levels ───────────────────────────────────────────────────────── */
+  --color-alert-none:           #475569;
+  --color-alert-watch:          #f59e0b;
+  --color-alert-warning:        #ef4444;
+  --color-alert-emergency:      #a855f7;
+  --color-alert-emergency-glow: rgba(168, 85, 247, 0.4);
 
-  /* ─── Typography ──────────────────────────────────────────────────────── */
+  /* ─── Surfaces (dark glassmorphism base) ─────────────────────────────────── */
+  --color-surface-base:     #050a14;
+  --color-surface-panel:    #080e1c;
+  --color-surface-card:     rgba(15, 26, 46, 0.7);
+  --color-surface-glass:    rgba(255, 255, 255, 0.03);
+  --color-surface-border:   rgba(255, 255, 255, 0.07);
+  --color-surface-border-accent: rgba(20, 184, 166, 0.3);
+
+  /* ─── Typography ─────────────────────────────────────────────────────────── */
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
 }
 
-/* ─── Google Fonts ─────────────────────────────────────────────────────── */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-
-/* ─── Base Reset ───────────────────────────────────────────────────────── */
-*, *::before, *::after {
-  box-sizing: border-box;
-}
+/* ─── Base Reset ──────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
 
 html, body, #root {
   height: 100%;
   margin: 0;
   padding: 0;
+  overflow: hidden;
 }
 
 body {
@@ -62,21 +71,142 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* ─── Leaflet Map Overrides ────────────────────────────────────────────── */
+/* ─── Glass Card ──────────────────────────────────────────────────────────── */
+.glass-card {
+  background: var(--color-surface-glass);
+  border: 1px solid var(--color-surface-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-card-accent {
+  background: rgba(20, 184, 166, 0.05);
+  border: 1px solid var(--color-surface-border-accent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ─── Scrollbar ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.4); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.7); }
+
+/* ─── Leaflet Map Overrides ───────────────────────────────────────────────── */
 .leaflet-container {
-  background: #0d1529 !important;
+  background: #030712 !important;
   font-family: var(--font-sans) !important;
 }
 
 .leaflet-tile-pane {
-  filter: brightness(0.85) saturate(0.9) hue-rotate(200deg);
+  filter: brightness(0.9) contrast(1.05);
 }
 
-/* ─── Scrollbar Styling ────────────────────────────────────────────────── */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+.leaflet-popup-content-wrapper {
+  background: #0a1220 !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+  border-radius: 12px !important;
+  color: #e2e8f0 !important;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6) !important;
 }
-::-webkit-scrollbar-track { background: var(--color-brand-900); }
-::-webkit-scrollbar-thumb { background: var(--color-brand-600); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: var(--color-brand-500); }
+
+.leaflet-popup-tip {
+  background: #0a1220 !important;
+}
+
+.leaflet-tooltip {
+  background: rgba(8, 14, 28, 0.95) !important;
+  border: 1px solid rgba(20, 184, 166, 0.4) !important;
+  border-radius: 8px !important;
+  color: #e2e8f0 !important;
+  font-family: var(--font-sans) !important;
+  font-size: 12px !important;
+  padding: 6px 10px !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5) !important;
+  white-space: nowrap;
+}
+
+.leaflet-tooltip::before {
+  border-top-color: rgba(20, 184, 166, 0.4) !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(5, 10, 20, 0.8) !important;
+  color: #334155 !important;
+  font-size: 10px !important;
+}
+
+.leaflet-control-attribution a { color: #475569 !important; }
+
+/* ─── Animations ──────────────────────────────────────────────────────────── */
+@keyframes pulse-ring {
+  0%   { transform: scale(1);   opacity: 0.8; }
+  70%  { transform: scale(2.2); opacity: 0;   }
+  100% { transform: scale(2.2); opacity: 0;   }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0;  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 8px var(--color-alert-emergency-glow); }
+  50%       { box-shadow: 0 0 20px var(--color-alert-emergency-glow), 0 0 40px rgba(168,85,247,0.2); }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.35s ease-out both;
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.07) 50%, rgba(255,255,255,0.03) 75%);
+  background-size: 400px 100%;
+  animation: shimmer 1.6s infinite;
+  border-radius: 6px;
+}
+
+/* ─── Province List ───────────────────────────────────────────────────────── */
+.province-item {
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.province-item:hover {
+  background: rgba(20, 184, 166, 0.06);
+  border-color: rgba(20, 184, 166, 0.25);
+}
+.province-item.active {
+  background: rgba(20, 184, 166, 0.1);
+  border-color: rgba(20, 184, 166, 0.5);
+}
+
+/* ─── Country Card ────────────────────────────────────────────────────────── */
+.country-card {
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.country-card:hover {
+  transform: translateY(-1px);
+  border-color: rgba(20, 184, 166, 0.35);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+.country-card.selected {
+  border-color: rgba(20, 184, 166, 0.6) !important;
+  box-shadow: 0 0 0 1px rgba(20, 184, 166, 0.3), 0 8px 32px rgba(0,0,0,0.4);
+}
+
+/* ─── KPI Card ────────────────────────────────────────────────────────────── */
+.kpi-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+}

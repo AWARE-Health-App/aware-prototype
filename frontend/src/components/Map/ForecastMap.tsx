@@ -1,106 +1,183 @@
 /**
- * AWARE Health Frontend — Forecast Map Component
+ * AWARE Health Frontend — Forecast Map v3
  *
- * Renders a Leaflet map centered on Southeast/South Asia with clickable
- * markers for each supported country (Vietnam, Taiwan, Nepal).
- *
- * On marker click, calls onRegionSelect with the selected country code
- * so the parent Dashboard can trigger a forecast fetch via React Query.
- *
- * IMPORTANT: Leaflet CSS must be loaded globally (in index.html) before
- * this component renders, otherwise map tiles won't appear.
+ * Two rendering modes:
+ *  ① GLOBAL MODE (no country selected or country ≠ VN):
+ *     Animated CircleMarker pins for VN / TW / NP.
+ *  ② CHOROPLETH MODE (selectedCountry === 'VN'):
+ *     Full province-level GeoJSON heatmap loaded from /geodata/vn-provinces.geojson.
+ *     - Automatic zoom to bounding box on click
+ *     - Highlighted hover feature on map & synchronized with sidebar hover
  */
 
-import { MapContainer, TileLayer, CircleMarker, Popup, Tooltip } from 'react-leaflet'
-import type { RegionMarker } from '../../types/forecast'
+import { MapContainer, TileLayer, CircleMarker, Tooltip, useMap } from 'react-leaflet'
+import { useEffect } from 'react'
+import VietnamChoropleth from './VietnamChoropleth'
+import type { ForecastRecord } from '../../types/forecast'
 
-/** Static list of supported country markers */
-const REGION_MARKERS: RegionMarker[] = [
-  { code: 'VN', name: 'Vietnam',  lat: 14.1,  lng: 108.3, defaultIssueDate: '2026-W31' },
-  { code: 'TW', name: 'Taiwan',   lat: 23.7,  lng: 121.0, defaultIssueDate: '2026-W31' },
-  { code: 'NP', name: 'Nepal',    lat: 28.4,  lng: 84.1,  defaultIssueDate: '2026-W31' },
+const COUNTRY_PINS = [
+  { code: 'VN', name: 'Vietnam', lat: 16.0, lng: 107.8, issueDate: '2026-W31' },
+  { code: 'TW', name: 'Taiwan',  lat: 23.7, lng: 121.0, issueDate: '2026-W31' },
+  { code: 'NP', name: 'Nepal',   lat: 28.4, lng: 84.1,  issueDate: '2026-W31' },
 ]
 
-/** Color map for risk categories */
 const RISK_COLORS: Record<string, string> = {
-  high:   '#ef4444',
-  medium: '#f59e0b',
-  low:    '#10b981',
-  none:   '#3b82f6',  // Default: brand blue when no risk data
+  high: '#ef4444', medium: '#f59e0b', low: '#10b981', none: '#14b8a6',
+}
+
+interface ProvinceData {
+  regionId: string
+  record: ForecastRecord
 }
 
 interface ForecastMapProps {
-  /** Currently selected country code (used to highlight the active marker) */
   selectedCountry: string | null
-  /** Callback fired when a region marker is clicked */
   onRegionSelect: (code: string, issueDate: string) => void
-  /** Optional: risk category per country code (used to colour markers) */
+  onProvinceClick: (regionId: string) => void
+  onProvinceHover?: (regionId: string | null) => void
+  selectedRegionId: string | null
+  hoveredRegionId?: string | null
   riskByCountry?: Record<string, string>
+  alertByCountry?: Record<string, string>
+  forecastByRegionName?: Map<string, ProvinceData>
+}
+
+function MapFlyTo({ selectedCountry }: { selectedCountry: string | null }) {
+  const map = useMap()
+  useEffect(() => {
+    if (!selectedCountry) {
+      map.flyTo([15, 105], 4, { duration: 1.0 })
+      return
+    }
+    const pin = COUNTRY_PINS.find((p) => p.code === selectedCountry)
+    if (pin && selectedCountry !== 'VN') {
+      map.flyTo([pin.lat, pin.lng], 6, { duration: 1.2 })
+    }
+  }, [selectedCountry, map])
+  return null
 }
 
 export default function ForecastMap({
   selectedCountry,
   onRegionSelect,
+  onProvinceClick,
+  onProvinceHover = () => {},
+  selectedRegionId,
+  hoveredRegionId = null,
   riskByCountry = {},
+  alertByCountry = {},
+  forecastByRegionName,
 }: ForecastMapProps) {
+  const showChoropleth = selectedCountry === 'VN' && !!forecastByRegionName
+
   return (
     <MapContainer
-      center={[15, 105]}     // Centered on Indochina peninsula
+      center={[15, 105]}
       zoom={4}
-      className="w-full h-full rounded-xl"
-      style={{ background: '#0d1529', minHeight: '400px' }}
-      scrollWheelZoom={true}
+      className="w-full h-full"
+      style={{ background: '#030712', borderRadius: 12 }}
+      scrollWheelZoom
+      zoomControl={false}
     >
-      {/* OpenStreetMap tiles — swap for Mapbox/Stamen in production */}
       <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+        url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+        subdomains="abcd"
+        maxZoom={19}
       />
 
-      {REGION_MARKERS.map((region) => {
-        const isSelected = selectedCountry === region.code
-        const riskColor = RISK_COLORS[riskByCountry[region.code] ?? 'none']
+      <MapFlyTo selectedCountry={selectedCountry} />
+
+      {showChoropleth && (
+        <VietnamChoropleth
+          forecastByRegionName={forecastByRegionName!}
+          selectedRegionId={selectedRegionId}
+          hoveredRegionId={hoveredRegionId}
+          onProvinceClick={onProvinceClick}
+          onProvinceHover={onProvinceHover}
+        />
+      )}
+
+      {COUNTRY_PINS.map((pin) => {
+        const isSelected = selectedCountry === pin.code
+        const riskColor = RISK_COLORS[riskByCountry[pin.code] ?? 'none']
+        const alertLevel = alertByCountry[pin.code]
+        const dimmed = showChoropleth && !isSelected
 
         return (
-          <CircleMarker
-            key={region.code}
-            center={[region.lat, region.lng]}
-            radius={isSelected ? 18 : 12}
-            pathOptions={{
-              fillColor: riskColor,
-              color: isSelected ? '#ffffff' : riskColor,
-              weight: isSelected ? 3 : 1.5,
-              fillOpacity: 0.85,
-              opacity: 1,
-            }}
-            eventHandlers={{
-              click: () => onRegionSelect(region.code, region.defaultIssueDate),
-            }}
-          >
-            {/* Tooltip: always visible label */}
-            <Tooltip direction="top" offset={[0, -10]} permanent={isSelected}>
-              <span className="font-semibold">{region.name}</span>
-              {riskByCountry[region.code] && (
-                <span className="ml-1 opacity-75">
-                  ({riskByCountry[region.code]})
-                </span>
-              )}
-            </Tooltip>
+          <div key={pin.code}>
+            {isSelected && !showChoropleth && (
+              <CircleMarker
+                center={[pin.lat, pin.lng]}
+                radius={26}
+                pathOptions={{
+                  fillColor: riskColor,
+                  color: riskColor,
+                  weight: 1,
+                  fillOpacity: 0.08,
+                  opacity: 0.3,
+                }}
+                interactive={false}
+              />
+            )}
+            {isSelected && !showChoropleth && (
+              <CircleMarker
+                center={[pin.lat, pin.lng]}
+                radius={18}
+                pathOptions={{
+                  fillColor: riskColor,
+                  color: riskColor,
+                  weight: 1,
+                  fillOpacity: 0.13,
+                  opacity: 0.45,
+                }}
+                interactive={false}
+              />
+            )}
 
-            {/* Popup: shown on click */}
-            <Popup>
-              <div className="text-sm">
-                <p className="font-bold text-base mb-1">{region.name}</p>
-                <p className="text-gray-600">Code: {region.code}</p>
-                <button
-                  className="mt-2 px-3 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700"
-                  onClick={() => onRegionSelect(region.code, region.defaultIssueDate)}
-                >
-                  View Forecast
-                </button>
-              </div>
-            </Popup>
-          </CircleMarker>
+            <CircleMarker
+              center={[pin.lat, pin.lng]}
+              radius={isSelected ? 12 : 8}
+              pathOptions={{
+                fillColor: riskColor,
+                color: isSelected ? '#ffffff' : riskColor,
+                weight: isSelected ? 2.5 : 1.5,
+                fillOpacity: dimmed ? 0.25 : isSelected ? 0.95 : 0.7,
+                opacity: dimmed ? 0.3 : 1,
+              }}
+              eventHandlers={{
+                click: () => onRegionSelect(pin.code, pin.issueDate),
+              }}
+            >
+              <Tooltip direction="top" offset={[0, -12]} permanent={!dimmed} opacity={dimmed ? 0.4 : 1}>
+                <div style={{ textAlign: 'center', minWidth: 80 }}>
+                  <div style={{ fontWeight: 700, fontSize: 12, color: '#f1f5f9' }}>
+                    {pin.name}
+                  </div>
+                  {alertLevel && alertLevel !== 'None' ? (
+                    <div
+                      style={{
+                        fontSize: 10,
+                        marginTop: 2,
+                        fontWeight: 600,
+                        color:
+                          alertLevel === 'Emergency' ? '#a855f7' :
+                          alertLevel === 'Warning'   ? '#ef4444' :
+                          alertLevel === 'Watch'     ? '#f59e0b' : '#64748b',
+                      }}
+                    >
+                      {alertLevel === 'Emergency' ? '⚠ ' : alertLevel === 'Warning' ? '▲ ' : '◆ '}
+                      {alertLevel}
+                    </div>
+                  ) : (
+                    <div style={{ fontSize: 10, marginTop: 2, color: '#475569' }}>
+                      {isSelected && showChoropleth ? 'Viewing provinces' : 'Click to explore'}
+                    </div>
+                  )}
+                </div>
+              </Tooltip>
+            </CircleMarker>
+          </div>
         )
       })}
     </MapContainer>
