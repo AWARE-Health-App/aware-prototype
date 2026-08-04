@@ -176,16 +176,6 @@ curl http://localhost:8000/api/v1/forecasts | python -m json.tool
 curl http://localhost:8000/api/v1/forecasts/VN/2026-W31 | python -m json.tool
 ```
 
----
-
-## Team
-
-| Role | Responsibility |
-|------|----------------|
-| Lead Architect | Backend, infra, data contracts, architecture |
-| Part-time UI Dev | React components, map, chart integrations |
-
----
 
 ## Related Repositories
 
