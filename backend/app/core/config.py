@@ -9,6 +9,9 @@ Local dev:   values come from docker-compose environment + .env.local
 Production:  values come from AWS App Runner environment variables
 """
 
+import json
+from typing import Any
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -34,11 +37,26 @@ class Settings(BaseSettings):
     """Name of the S3 bucket containing forecast JSON files."""
 
     # --- CORS ---
-    cors_origins: list[str] = ["http://localhost:5173"]
+    cors_origins: str | list[str] = ["http://localhost:5173"]
     """
-    Allowed CORS origins. In production, restrict to the CloudFront domain.
-    Can be set as a comma-separated string: CORS_ORIGINS=https://app.aware-health.org
+    Allowed CORS origins. Can be set as JSON array or comma-separated string:
+    CORS_ORIGINS=http://localhost:5173 or CORS_ORIGINS=["http://localhost:5173"]
     """
+
+    @field_validator("cors_origins", mode="after")
+    @classmethod
+    def parse_cors_origins(cls, v: Any) -> list[str]:
+        if isinstance(v, str):
+            v_stripped = v.strip()
+            if v_stripped.startswith("[") and v_stripped.endswith("]"):
+                try:
+                    res = json.loads(v_stripped)
+                    if isinstance(res, list):
+                        return [str(item) for item in res]
+                except Exception:
+                    pass
+            return [origin.strip() for origin in v_stripped.split(",") if origin.strip()]
+        return v if isinstance(v, list) else [str(v)]
 
     # --- Logging ---
     log_level: str = "info"
