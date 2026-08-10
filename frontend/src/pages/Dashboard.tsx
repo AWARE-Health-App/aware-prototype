@@ -346,7 +346,10 @@ export default function Dashboard() {
                 justifyContent: 'space-between',
               }}
             >
-              <span>Provinces</span>
+              <span>
+                {selectedCountry === 'TW' ? 'Counties' :
+                 selectedCountry === 'NP' ? 'Provinces' : 'Provinces'}
+              </span>
               {forecastDoc && (
                 <span style={{ color: '#1e3a8a', fontSize: 9 }}>
                   sorted by severity
@@ -453,7 +456,7 @@ export default function Dashboard() {
               forecastByRegionName={forecastDoc ? forecastByRegionName : undefined}
             />
             {/* Map legend */}
-            {selectedCountry === 'VN' && forecastDoc && (
+            {selectedCountry && forecastDoc && (
               <div
                 style={{
                   position: 'absolute',
