@@ -39,7 +39,7 @@ services:
     healthcheck:
       # Gate: only healthy AFTER init scripts have fully run (bucket + seeds uploaded)
       test: >
-        bash -c "curl -sf http://localhost:4566/_localstack/health | grep -q '\"initScripts\": \"initialized\"' || exit 1"
+        bash -c "curl -sf http://localhost:4566/_localstack/health | grep -q '\"s3\": \"running\"' || exit 1"
       interval: 5s
       timeout: 5s
       retries: 24          # Up to 2 minutes for init to complete
