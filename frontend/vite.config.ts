@@ -24,7 +24,7 @@ export default defineConfig({
       // Proxy all /api requests to the FastAPI backend
       // This avoids CORS issues in development
       '/api': {
-        target: process.env.VITE_BACKEND_URL || 'http://localhost:8000',
+        target: process.env.VITE_BACKEND_URL || 'http://backend:8000',
         changeOrigin: true,
         rewrite: (path) => path, // Keep /api prefix (FastAPI expects it)
       },

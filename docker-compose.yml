@@ -64,7 +64,7 @@ services:
       # Points boto3 at LocalStack; remove this var in production to use real AWS
       - AWS_ENDPOINT_URL=http://localstack:4566
       - S3_BUCKET_NAME=${S3_BUCKET_NAME:-aware-health-forecasts-local}
-      - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost:5173}
+      - CORS_ORIGINS=${CORS_ORIGINS:-["http://localhost:5173"]}
       - LOG_LEVEL=${LOG_LEVEL:-info}
     depends_on:
       localstack:
@@ -89,6 +89,7 @@ services:
       - "5173:5173"
     environment:
       - VITE_API_BASE_URL=${VITE_API_BASE_URL:-}  # Empty = use Vite proxy
+      - VITE_BACKEND_URL=${VITE_BACKEND_URL:-http://backend:8000}
     depends_on:
       - backend
     develop:
