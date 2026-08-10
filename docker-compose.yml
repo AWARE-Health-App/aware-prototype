@@ -20,7 +20,7 @@ services:
   # before declaring the service healthy (used as a gate by `backend`).
   # ---------------------------------------------------------------------------
   localstack:
-    image: localstack/localstack:2026.07.0
+    image: localstack/localstack:latest
     container_name: aware-localstack
     ports:
       - "4566:4566"           # LocalStack gateway (all AWS service endpoints)
