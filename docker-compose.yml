@@ -20,7 +20,7 @@ services:
   # before declaring the service healthy (used as a gate by `backend`).
   # ---------------------------------------------------------------------------
   localstack:
-    image: localstack/localstack:latest
+    image: localstack/localstack:3.8.0
     container_name: aware-localstack
     ports:
       - "4566:4566"           # LocalStack gateway (all AWS service endpoints)
@@ -28,7 +28,6 @@ services:
       - AWS_DEFAULT_REGION=${AWS_DEFAULT_REGION:-us-east-1}
       - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID:-test}
       - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY:-test}
-      - LOCALSTACK_AUTH_TOKEN=${LOCALSTACK_AUTH_TOKEN:-}  # Optional: for pro features
       - DEBUG=${LOCALSTACK_DEBUG:-0}
     volumes:
       # Init scripts in ready.d/ run automatically after LocalStack boots
