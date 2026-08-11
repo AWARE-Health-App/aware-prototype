@@ -16,14 +16,21 @@ import type { Layer, PathOptions } from 'leaflet'
 import type { ForecastRecord } from '../../types/forecast'
 
 // ── Name normalisation maps per country ──────────────────────────────────────
+// Maps GeoJSON feature Name → forecast region_name
+// Needed when GeoJSON spellings differ from forecast data region_name field
 const NAME_ALIASES: Record<string, Record<string, string>> = {
   VN: {
-    'Bac Kan':          'Bac Can',
-    'TP. Ho Chi Minh':  'Ho Chi Minh',
-    'Thua Thien - Hue': 'Thua Thien Hue',
+    // GeoJSON Name              → forecast region_name
+    'Bac Kan':                    'Bac Can',        // GeoJSON typo vs forecast
+    'TP. Ho Chi Minh':            'Ho Chi Minh',    // Official vs short name
+    'Thua Thien - Hue':           'Thua Thien Hue', // Hyphen vs space
   },
-  TW: {}, // names match directly
-  NP: {}, // names match directly
+  TW: {
+    // GeoJSON Name  → forecast region_name  (all match directly after our transform)
+  },
+  NP: {
+    // GeoJSON Name  → forecast region_name  (all match directly after PCODE mapping)
+  },
 }
 
 // ── Style config per risk + state ────────────────────────────────────────────
