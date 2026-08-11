@@ -26,7 +26,7 @@ from pydantic import BaseModel, Field
 
 RiskCategory = Literal["low", "medium", "high"]
 AlertLevel = Literal["None", "Watch", "Warning", "Emergency"]
-AdminLevel = Literal["province", "district", "country"]
+AdminLevel = Literal["province", "district", "country", "county", "municipality"]
 HorizonUnit = Literal["months", "weeks"]
 
 
