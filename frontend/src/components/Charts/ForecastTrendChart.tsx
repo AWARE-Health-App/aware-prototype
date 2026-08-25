@@ -10,7 +10,7 @@
  */
 
 import Plot from 'react-plotly.js'
-import type { Data, Layout, Shape, Annotation } from 'plotly.js'
+import type { Data, Layout, Shape, Annotations } from 'plotly.js'
 import type { ForecastRecord } from '../../types/forecast'
 import { useTheme } from '../../contexts/ThemeContext'
 

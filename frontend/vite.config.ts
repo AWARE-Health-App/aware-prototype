@@ -17,19 +17,7 @@ export default defineConfig({
     tailwindcss(), // TailwindCSS v4: no postcss config or tailwind.config.js needed
   ],
 
-  server: {
-    host: '0.0.0.0', // Required for Docker port binding
-    port: 5173,
-    proxy: {
-      // Proxy all /api requests to the FastAPI backend
-      // This avoids CORS issues in development
-      '/api': {
-        target: process.env.VITE_BACKEND_URL || 'http://backend:8000',
-        changeOrigin: true,
-        rewrite: (path) => path, // Keep /api prefix (FastAPI expects it)
-      },
-    },
-  },
+  base: '/~achapin1/TestWebpage/',
 
   build: {
     outDir: 'dist',

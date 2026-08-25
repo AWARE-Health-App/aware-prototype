@@ -64,7 +64,7 @@ app = FastAPI(
 # ---------------------------------------------------------------------------
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.cors_origins,  # e.g. ["http://localhost:5173"]
+    allow_origins=["*"],  # e.g. ["http://localhost:5173"]
     allow_credentials=True,
     allow_methods=["GET", "OPTIONS"],      # BFF is read-only for prototype
     allow_headers=["*"],
