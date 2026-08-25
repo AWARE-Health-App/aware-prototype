@@ -20,8 +20,7 @@ const API_BASE = '/api/v1'
 // ---------------------------------------------------------------------------
 const api = axios.create({
   baseURL: API_BASE,
-  headers: { 'Content-Type': 'application/json',
-   },
+  headers: { 'Content-Type': 'application/json' },
   timeout: 15_000,
 })
 
