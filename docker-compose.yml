@@ -58,16 +58,17 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - AWS_ACCESS_KEY_ID=test
-      - AWS_SECRET_ACCESS_KEY=test
-      - AWS_DEFAULT_REGION=us-east-1
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID:-test}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY:-test}
+      - AWS_DEFAULT_REGION=${AWS_DEFAULT_REGION:-us-east-1}
+      # Points boto3 at LocalStack; remove this var in production to use real AWS
       - AWS_ENDPOINT_URL=http://localstack:4566
-      - S3_BUCKET_NAME=aware-health-forecasts-local
-      - CORS_ORIGINS=["*"]
-      - LOG_LEVEL=info
+      - S3_BUCKET_NAME=${S3_BUCKET_NAME:-aware-health-forecasts-local}
+      - CORS_ORIGINS=${CORS_ORIGINS:-["http://localhost:5173"]}
+      - LOG_LEVEL=${LOG_LEVEL:-info}
     depends_on:
       localstack:
-        condition: service_healthy
+        condition: service_healthy   # Only start after S3 bucket + seed data are ready
     develop:
       watch:
         # Hot-reload: sync Python source changes without full rebuild
@@ -85,10 +86,10 @@ services:
       dockerfile: Dockerfile
     container_name: aware-frontend
     ports:
-      - "80:80"
+      - "5173:5173"
     environment:
-      - VITE_API_BASE_URL=/api
-      - VITE_BACKEND_URL=http://backend:8000
+      - VITE_API_BASE_URL=${VITE_API_BASE_URL:-}  # Empty = use Vite proxy
+      - VITE_BACKEND_URL=${VITE_BACKEND_URL:-http://backend:8000}
     depends_on:
       - backend
     develop:
