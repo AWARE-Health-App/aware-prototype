@@ -17,8 +17,8 @@ export default defineConfig({
     tailwindcss(), // TailwindCSS v4: no postcss config or tailwind.config.js needed
   ],
 
-  base: '/~achapin1/TestWebpage/',
-
+  base: '/',
+  
   build: {
     outDir: 'dist',
     sourcemap: true, // Enable source maps for debugging
