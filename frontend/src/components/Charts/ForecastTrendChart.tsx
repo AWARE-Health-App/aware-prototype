@@ -10,7 +10,6 @@
  */
 
 import Plot from 'react-plotly.js'
-import type { Data, Layout, Shape, Annotations } from 'plotly.js'
 import type { ForecastRecord } from '../../types/forecast'
 import { useTheme } from '../../contexts/ThemeContext'
 
@@ -60,7 +59,7 @@ export default function ForecastTrendChart({
   ) * 1.15
 
   // ── Risk zone background shapes ─────────────────────────────────────
-  const shapes: Partial<Shape>[] = []
+  const shapes: any[] = []
 
   if (threshLow !== null && threshHigh !== null) {
     shapes.push({
@@ -133,7 +132,7 @@ export default function ForecastTrendChart({
     x: xDates, y: sorted.map((r) => r.pi95_high),
     type: 'scatter', mode: 'lines',
     name: '95% PI upper', line: { color: 'transparent' },
-    showlegend: false, hoverinfo: 'skip',
+    showlegend: false, hoverinfo: 'skip' as const,
   }
   const pi95Lower: Data = {
     x: xDates, y: sorted.map((r) => r.pi95_low),
@@ -142,14 +141,14 @@ export default function ForecastTrendChart({
     fill: 'tonexty',
     fillcolor: isDark ? 'rgba(20,184,166,0.09)' : 'rgba(13,148,136,0.08)',
     line: { color: 'transparent' },
-    hoverinfo: 'skip',
+    hoverinfo: 'skip' as const,
   }
 
   const pi50Upper: Data = {
     x: xDates, y: sorted.map((r) => r.pi50_high),
     type: 'scatter', mode: 'lines',
     name: '50% PI upper', line: { color: 'transparent' },
-    showlegend: false, hoverinfo: 'skip',
+    showlegend: false, hoverinfo: 'skip' as const,
   }
   const pi50Lower: Data = {
     x: xDates, y: sorted.map((r) => r.pi50_low),
@@ -158,7 +157,7 @@ export default function ForecastTrendChart({
     fill: 'tonexty',
     fillcolor: isDark ? 'rgba(20,184,166,0.20)' : 'rgba(13,148,136,0.15)',
     line: { color: 'transparent' },
-    hoverinfo: 'skip',
+    hoverinfo: 'skip' as const,
   }
 
   const calibratedMedian: Data = {
@@ -178,7 +177,7 @@ export default function ForecastTrendChart({
   }
 
   const hasActuals = sorted.some((r) => r.actual_rate !== null)
-  const actualTrace: Data | null = hasActuals
+  const actualTrace = hasActuals
     ? {
         x: xDates, y: sorted.map((r) => r.actual_rate),
         type: 'scatter', mode: 'lines+markers',
@@ -198,7 +197,7 @@ export default function ForecastTrendChart({
     ...(actualTrace ? [actualTrace] : []),
   ]
 
-  const layout: Partial<Layout> = {
+  const layout: any = {
     paper_bgcolor: 'rgba(0,0,0,0)',
     plot_bgcolor: isDark ? 'rgba(10,18,32,0.5)' : 'rgba(248,250,252,0.6)',
     font: {
