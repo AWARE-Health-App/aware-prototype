@@ -13,7 +13,7 @@ import axios from 'axios'
 import { useQuery } from '@tanstack/react-query'
 import type { ForecastDocument, ForecastListItem } from '../types/forecast'
 
-const API_BASE = 'https://actress-overtake-humvee.ngrok-free.dev/api/v1'
+const API_BASE = '/api/v1'
 
 // ---------------------------------------------------------------------------
 // Axios instance
@@ -21,7 +21,6 @@ const API_BASE = 'https://actress-overtake-humvee.ngrok-free.dev/api/v1'
 const api = axios.create({
   baseURL: API_BASE,
   headers: { 'Content-Type': 'application/json',
-    'ngrok-skip-browser-warning': 'true'
    },
   timeout: 15_000,
 })
