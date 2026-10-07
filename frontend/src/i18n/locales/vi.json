@@ -1,0 +1,186 @@
+{
+  "app": {
+    "title": "AWARE Health",
+    "subtitle": "Hệ thống cảnh báo sớm bệnh tiêu chảy"
+  },
+  "header": {
+    "live": "Trực tiếp"
+  },
+  "country": {
+    "VN": "Việt Nam",
+    "TW": "Đài Loan",
+    "NP": "Nepal"
+  },
+  "theme": {
+    "toLight": "Chuyển sang giao diện sáng",
+    "toDark": "Chuyển sang giao diện tối"
+  },
+  "language": {
+    "select": "Đổi ngôn ngữ"
+  },
+  "sidebar": {
+    "countries": "Quốc gia",
+    "provinces": "Tỉnh/Thành",
+    "counties": "Huyện/Thành phố",
+    "sortedBySeverity": "theo mức độ nghiêm trọng",
+    "selectCountry": "Chọn một quốc gia ở trên",
+    "noProvinceData": "Không có dữ liệu tỉnh.",
+    "allRegionsNominal": "Tất cả khu vực bình thường",
+    "generated": "Cập nhật:",
+    "pi95Coverage": "Độ phủ PI95:"
+  },
+  "viewMode": {
+    "simple": "Đơn giản",
+    "detailed": "Chi tiết"
+  },
+  "risk": {
+    "low": "Nguy cơ thấp",
+    "medium": "Nguy cơ trung bình",
+    "high": "Nguy cơ cao",
+    "noData": "Không có dữ liệu",
+    "lowShort": "Thấp",
+    "mediumShort": "Trung bình",
+    "highShort": "Cao"
+  },
+  "alert": {
+    "none": "An toàn",
+    "watch": "Theo dõi thông tin",
+    "warning": "Thực hiện biện pháp phòng ngừa",
+    "emergency": "Khẩn cấp — Tìm hướng dẫn",
+    "noneDetailed": "Không cảnh báo",
+    "watchDetailed": "Theo dõi",
+    "warningDetailed": "Cảnh báo",
+    "emergencyDetailed": "Khẩn cấp"
+  },
+  "kpiDetailed": {
+    "calibratedRate": "Tỷ lệ hiệu chỉnh",
+    "calibratedRateSub": "trên 100k (trung điểm PI50)",
+    "riskCategory": "Mức nguy cơ",
+    "horizon": "Tầm dự báo",
+    "alertLevel": "Mức cảnh báo",
+    "issued": "Phát hành",
+    "pi95Range": "Khoảng PI95",
+    "pi95RangeSub": "khoảng dự đoán 95%",
+    "probHighRisk": "XS nguy cơ cao",
+    "med": "TB",
+    "low": "Thấp",
+    "trendSignal": "Tín hiệu xu hướng",
+    "stable": "Ổn định",
+    "target": "Mục tiêu"
+  },
+  "kpiSimple": {
+    "riskLevel": "Mức nguy cơ",
+    "riskSub": "Dựa trên mô hình dự báo bệnh",
+    "alertStatus": "Tình trạng cảnh báo",
+    "alertSubNone": "Không cần hành động đặc biệt",
+    "alertSubWatch": "Theo dõi tin tức y tế địa phương",
+    "alertSubWarning": "Làm theo hướng dẫn của cơ quan y tế",
+    "alertSubEmergency": "Liên hệ ngay cơ sở y tế địa phương",
+    "forecastPeriod": "Thời gian dự báo",
+    "periodRange": "{{start}} đến {{end}}",
+    "periodSub": "Khoảng thời gian dự báo"
+  },
+  "map": {
+    "risk": "Nguy cơ",
+    "low": "Thấp",
+    "medium": "Trung bình",
+    "high": "Cao",
+    "noData": "Không có dữ liệu",
+    "clickToExplore": "Nhấn để xem",
+    "viewingRegions": "Đang xem khu vực"
+  },
+  "chart": {
+    "selectCountry": "Chọn một quốc gia để bắt đầu",
+    "countriesList": "Việt Nam · Đài Loan · Nepal",
+    "selectProvince": "Chọn một tỉnh trên bản đồ hoặc thanh bên",
+    "more": "+{{count}} khác",
+    "noData": "Không có dữ liệu dự báo cho khu vực này.",
+    "targetPeriod": "Thời kỳ dự báo",
+    "incidenceRate": "Tỷ lệ mắc (trên 100k)",
+    "incidenceRateSimple": "Số ca trên 100.000 người",
+    "calibratedMedian": "Trung vị hiệu chỉnh",
+    "expected": "Tỷ lệ dự kiến",
+    "actualRate": "Tỷ lệ thực tế (kiểm tra)",
+    "pi95": "Khoảng dự đoán 95%",
+    "pi50": "Khoảng dự đoán 50%",
+    "likelyRange": "Khoảng có khả năng",
+    "possibleRange": "Khoảng có thể xảy ra",
+    "thresholdLow": "Thấp",
+    "thresholdHigh": "Cao",
+    "footnote": "Đường chính: trung vị hiệu chỉnh (trung điểm PI50) · Vùng tô: PI50 & PI95 · Vùng nguy cơ: ngưỡng mô hình"
+  },
+  "loading": {
+    "forecast": "Đang tải dữ liệu dự báo...",
+    "provinces": "Đang tải danh sách tỉnh..."
+  },
+  "error": {
+    "failedToLoad": "Không tải được dữ liệu dự báo",
+    "unknown": "Lỗi không xác định"
+  },
+  "whatsNew": {
+    "title": "Có gì mới",
+    "subtitle": "Cập nhật mới nhất của AWARE Health",
+    "close": "Đóng",
+    "comingSoon": "Sắp ra mắt",
+    "new": "Mới",
+    "soon": "Sắp có",
+    "entries": [
+      {
+        "date": "2026-10-07",
+        "title": "🚀 AWARE v2 — Dễ dùng cho mọi người",
+        "description": "Bản cập nhật lớn nhất của chúng tôi: rõ ràng với cộng đồng, mạnh mẽ cho nhân viên y tế.",
+        "bullets": [
+          "Chế độ Đơn giản & Chi tiết — tóm tắt dễ hiểu theo mặc định, số liệu đầy đủ khi cần",
+          "Cảnh báo bằng ngôn ngữ dễ hiểu như “Thực hiện biện pháp phòng ngừa”",
+          "Hỗ trợ tiếng Anh, tiếng Việt, tiếng Trung phồn thể và tiếng Nepal",
+          "Giao diện Sáng & Tối — biểu đồ và bản đồ tự động thích ứng",
+          "Bảng Có gì mới này, kèm thông tin về tính năng sắp ra mắt"
+        ]
+      },
+      {
+        "date": "2026-10-07",
+        "title": "✨ Hoàn thiện & Sửa lỗi",
+        "description": "Những cải tiến nhỏ tạo nên khác biệt lớn.",
+        "bullets": [
+          "Bản đồ ổn định, không còn cần khóa API",
+          "Cải thiện độ tương phản và dễ đọc ở cả hai giao diện",
+          "Nhãn bản đồ, biểu đồ và chú giải đã được dịch đầy đủ",
+          "Menu ngôn ngữ và các bảng luôn hiển thị phía trên bản đồ"
+        ]
+      },
+      {
+        "date": "2026-08-10",
+        "title": "🗺️ Ranh giới địa lý thực",
+        "description": "Tỉnh và huyện được tô màu theo đúng đường ranh giới thực tế."
+      },
+      {
+        "date": "2026-08-10",
+        "title": "🇻🇳 Phủ toàn Việt Nam",
+        "description": "Dự báo cho cả 63 tỉnh thành."
+      },
+      {
+        "date": "2026-08-03",
+        "title": "🏥 Ra mắt lần đầu",
+        "description": "Dự báo cho Việt Nam, Đài Loan và Nepal."
+      }
+    ],
+    "upcoming": [
+      {
+        "title": "📱 Giao diện cho di động",
+        "description": "Thiết kế tương thích hoàn toàn với điện thoại và máy tính bảng."
+      },
+      {
+        "title": "🔔 Thông báo đẩy",
+        "description": "Nhận thông báo khi mức cảnh báo thay đổi tại khu vực bạn chọn."
+      },
+      {
+        "title": "📊 So sánh xu hướng lịch sử",
+        "description": "So sánh dự báo hiện tại với các tuần trước và xu hướng theo mùa."
+      },
+      {
+        "title": "📥 Xuất dữ liệu",
+        "description": "Tải dữ liệu dự báo dưới dạng CSV hoặc báo cáo PDF."
+      }
+    ]
+  }
+}

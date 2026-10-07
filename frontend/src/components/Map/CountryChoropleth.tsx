@@ -217,23 +217,23 @@ export default function CountryChoropleth({
           const c = riskColors[riskKey]
           const tooltipContent = match
             ? `<div style="font-family:Inter,sans-serif;min-width:140px">
-                <div style="font-weight:700;font-size:13px;color:#f1f5f9;margin-bottom:5px">${geoName}</div>
+                <div style="font-weight:700;font-size:13px;margin-bottom:5px">${geoName}</div>
                 <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">
                   <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${c};flex-shrink:0"></span>
                   <span style="font-size:11px;font-weight:600;color:${c};text-transform:uppercase;letter-spacing:0.05em">${riskKey} risk</span>
                 </div>
-                <div style="font-size:11px;color:#64748b">Rate:&nbsp;
-                  <span style="color:#e2e8f0;font-family:'JetBrains Mono',monospace;font-weight:500">
+                <div style="font-size:11px;opacity:0.8">Rate:&nbsp;
+                  <span style="font-family:'JetBrains Mono',monospace;font-weight:500;opacity:1">
                     ${match.record.forecast_calibrated_median.toFixed(4)}
                   </span>
-                  <span style="color:#334155"> / 100k</span>
+                  <span style="opacity:0.6"> / 100k</span>
                 </div>
-                <div style="font-size:10px;color:#475569;margin-top:2px">Alert: ${match.record.alert_level}</div>
-                <div style="font-size:9px;color:#1e3a8a;margin-top:4px">Click to zoom &amp; view forecast</div>
+                <div style="font-size:10px;opacity:0.8;margin-top:2px">Alert: ${match.record.alert_level}</div>
+                <div style="font-size:9px;color:#0d9488;margin-top:4px">Click to zoom &amp; view forecast</div>
               </div>`
             : `<div style="font-family:Inter,sans-serif">
-                <div style="font-weight:700;font-size:13px;color:#f1f5f9;margin-bottom:4px">${geoName}</div>
-                <div style="font-size:10px;color:#334155">No forecast data available</div>
+                <div style="font-weight:700;font-size:13px;margin-bottom:3px">${geoName}</div>
+                <div style="font-size:10px;opacity:0.7">No forecast data available</div>
               </div>`
 
           ;(layer as L.Path).bindTooltip(tooltipContent, {

@@ -1,8 +1,11 @@
 /**
  * AWARE Health — CountryCard Component
  * Glassmorphism card for country selection in the sidebar.
- * Shows flag, country name, and aggregated alert summary counts.
+ * Theme-aware and translated.
  */
+
+import { useTranslation } from 'react-i18next'
+import { useTheme } from '../../contexts/ThemeContext'
 
 interface AlertCounts {
   watch: number
@@ -29,6 +32,9 @@ export default function CountryCard({
   alertCounts,
   onClick,
 }: CountryCardProps) {
+  const { t } = useTranslation()
+  const { theme } = useTheme()
+  const isDark = theme === 'dark'
   const hasAlerts = alertCounts && (alertCounts.watch + alertCounts.warning + alertCounts.emergency) > 0
 
   return (
@@ -38,11 +44,11 @@ export default function CountryCard({
       className={`country-card glass-card w-full text-left rounded-xl p-3 cursor-pointer ${isSelected ? 'selected' : ''}`}
       style={{
         background: isSelected
-          ? 'rgba(20,184,166,0.08)'
-          : 'rgba(255,255,255,0.02)',
+          ? (isDark ? 'rgba(20,184,166,0.08)' : 'rgba(13,148,136,0.06)')
+          : (isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.01)'),
         borderColor: isSelected
-          ? 'rgba(20,184,166,0.5)'
-          : 'rgba(255,255,255,0.06)',
+          ? (isDark ? 'rgba(20,184,166,0.5)' : 'rgba(13,148,136,0.35)')
+          : (isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'),
         outline: 'none',
       }}
     >
@@ -54,7 +60,9 @@ export default function CountryCard({
             style={{
               fontSize: 13,
               fontWeight: 600,
-              color: isSelected ? '#5eead4' : '#cbd5e1',
+              color: isSelected
+                ? (isDark ? '#5eead4' : '#0d9488')
+                : (isDark ? '#cbd5e1' : '#475569'),
               whiteSpace: 'nowrap',
               overflow: 'hidden',
               textOverflow: 'ellipsis',
@@ -62,12 +70,16 @@ export default function CountryCard({
           >
             {name}
           </div>
-          <div style={{ fontSize: 10, color: '#475569', marginTop: 1, fontFamily: 'JetBrains Mono, monospace' }}>
+          <div style={{
+            fontSize: 10,
+            color: isDark ? '#475569' : '#94a3b8',
+            marginTop: 1,
+            fontFamily: 'JetBrains Mono, monospace',
+          }}>
             {code}
           </div>
         </div>
 
-        {/* Selected indicator */}
         {isSelected && (
           <div
             style={{
@@ -82,7 +94,7 @@ export default function CountryCard({
         )}
       </div>
 
-      {/* Alert summary pills — only shown when data is loaded */}
+      {/* Alert summary pills */}
       {isLoading && (
         <div
           className="skeleton"
@@ -106,7 +118,7 @@ export default function CountryCard({
                 textTransform: 'uppercase',
               }}
             >
-              ⚠ {alertCounts!.emergency} Emergency
+              ⚠ {alertCounts!.emergency} {t('alert.emergencyDetailed')}
             </span>
           )}
           {alertCounts!.warning > 0 && (
@@ -123,7 +135,7 @@ export default function CountryCard({
                 textTransform: 'uppercase',
               }}
             >
-              ▲ {alertCounts!.warning} Warning
+              ▲ {alertCounts!.warning} {t('alert.warningDetailed')}
             </span>
           )}
           {alertCounts!.watch > 0 && (
@@ -140,7 +152,7 @@ export default function CountryCard({
                 textTransform: 'uppercase',
               }}
             >
-              ◆ {alertCounts!.watch} Watch
+              ◆ {alertCounts!.watch} {t('alert.watchDetailed')}
             </span>
           )}
         </div>
@@ -157,7 +169,7 @@ export default function CountryCard({
             gap: 4,
           }}
         >
-          <span>●</span> All regions nominal
+          <span>●</span> {t('sidebar.allRegionsNominal')}
         </div>
       )}
     </button>

@@ -1,0 +1,186 @@
+{
+  "app": {
+    "title": "AWARE Health",
+    "subtitle": "Diarrheal Disease Early Warning System"
+  },
+  "header": {
+    "live": "Live"
+  },
+  "country": {
+    "VN": "Vietnam",
+    "TW": "Taiwan",
+    "NP": "Nepal"
+  },
+  "theme": {
+    "toLight": "Switch to light theme",
+    "toDark": "Switch to dark theme"
+  },
+  "language": {
+    "select": "Change language"
+  },
+  "sidebar": {
+    "countries": "Countries",
+    "provinces": "Provinces",
+    "counties": "Counties",
+    "sortedBySeverity": "sorted by severity",
+    "selectCountry": "Select a country above",
+    "noProvinceData": "No province data available.",
+    "allRegionsNominal": "All regions nominal",
+    "generated": "Updated:",
+    "pi95Coverage": "PI95 coverage:"
+  },
+  "viewMode": {
+    "simple": "Simple",
+    "detailed": "Detailed"
+  },
+  "risk": {
+    "low": "Low Risk",
+    "medium": "Moderate Risk",
+    "high": "High Risk",
+    "noData": "No data",
+    "lowShort": "Low",
+    "mediumShort": "Medium",
+    "highShort": "High"
+  },
+  "alert": {
+    "none": "All Clear",
+    "watch": "Stay Informed",
+    "warning": "Take Precautions",
+    "emergency": "Urgent — Seek Guidance",
+    "noneDetailed": "No Alert",
+    "watchDetailed": "Watch",
+    "warningDetailed": "Warning",
+    "emergencyDetailed": "Emergency"
+  },
+  "kpiDetailed": {
+    "calibratedRate": "Calibrated Rate",
+    "calibratedRateSub": "per 100k (PI50 midpoint)",
+    "riskCategory": "Risk Category",
+    "horizon": "Horizon",
+    "alertLevel": "Alert Level",
+    "issued": "Issued",
+    "pi95Range": "PI95 Range",
+    "pi95RangeSub": "95% prediction interval",
+    "probHighRisk": "Prob. High Risk",
+    "med": "Med",
+    "low": "Low",
+    "trendSignal": "Trend Signal",
+    "stable": "Stable",
+    "target": "Target"
+  },
+  "kpiSimple": {
+    "riskLevel": "Risk Level",
+    "riskSub": "Based on disease forecast model",
+    "alertStatus": "Alert Status",
+    "alertSubNone": "No special action needed",
+    "alertSubWatch": "Monitor local health updates",
+    "alertSubWarning": "Follow health authority guidance",
+    "alertSubEmergency": "Contact local health services immediately",
+    "forecastPeriod": "Forecast Period",
+    "periodRange": "{{start}} to {{end}}",
+    "periodSub": "Forecast outlook window"
+  },
+  "map": {
+    "risk": "Risk",
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High",
+    "noData": "No data",
+    "clickToExplore": "Click to explore",
+    "viewingRegions": "Viewing regions"
+  },
+  "chart": {
+    "selectCountry": "Select a country to begin",
+    "countriesList": "Vietnam · Taiwan · Nepal",
+    "selectProvince": "Select a province from the map or sidebar",
+    "more": "+{{count}} more",
+    "noData": "No forecast data available for this region.",
+    "targetPeriod": "Target Period",
+    "incidenceRate": "Incidence Rate (per 100k)",
+    "incidenceRateSimple": "Cases per 100,000 people",
+    "calibratedMedian": "Calibrated Median",
+    "expected": "Expected rate",
+    "actualRate": "Actual Rate (test)",
+    "pi95": "95% Prediction Interval",
+    "pi50": "50% Prediction Interval",
+    "likelyRange": "Likely range",
+    "possibleRange": "Possible range",
+    "thresholdLow": "Low",
+    "thresholdHigh": "High",
+    "footnote": "Primary: calibrated median (PI50 midpoint, bias-corrected) · Shaded bands: PI50 & PI95 · Risk zones: model thresholds"
+  },
+  "loading": {
+    "forecast": "Loading forecast data...",
+    "provinces": "Loading provinces..."
+  },
+  "error": {
+    "failedToLoad": "Failed to load forecast data",
+    "unknown": "Unknown error"
+  },
+  "whatsNew": {
+    "title": "What's New",
+    "subtitle": "Latest updates to AWARE Health",
+    "close": "Close",
+    "comingSoon": "Coming Soon",
+    "new": "New",
+    "soon": "Soon",
+    "entries": [
+      {
+        "date": "2026-10-07",
+        "title": "🚀 AWARE v2 — Easier for Everyone",
+        "description": "Our biggest update yet: clear for the public, powerful for health professionals.",
+        "bullets": [
+          "Simple & Detailed views — easy summaries by default, full metrics on demand",
+          "Plain-language alerts like “Take Precautions” instead of technical codes",
+          "Available in English, Vietnamese, Traditional Chinese and Nepali",
+          "Light & Dark themes — charts and maps adapt automatically",
+          "This What's New panel, with a preview of upcoming features"
+        ]
+      },
+      {
+        "date": "2026-10-07",
+        "title": "✨ Polish & Fixes",
+        "description": "Small touches that make a big difference.",
+        "bullets": [
+          "Reliable map tiles that no longer need an API key",
+          "Better readability and contrast in both themes",
+          "Map labels, charts and legends are now fully translated",
+          "Language menu and panels always appear above the map"
+        ]
+      },
+      {
+        "date": "2026-08-10",
+        "title": "🗺️ Real Geographic Boundaries",
+        "description": "Provinces and counties are shaded using their actual borders."
+      },
+      {
+        "date": "2026-08-10",
+        "title": "🇻🇳 Full Vietnam Coverage",
+        "description": "Forecasts for all 63 provinces."
+      },
+      {
+        "date": "2026-08-03",
+        "title": "🏥 Initial Launch",
+        "description": "Forecasts for Vietnam, Taiwan and Nepal."
+      }
+    ],
+    "upcoming": [
+      {
+        "title": "📱 Mobile-Responsive Layout",
+        "description": "Full responsive design for phones and tablets."
+      },
+      {
+        "title": "🔔 Push Notifications",
+        "description": "Get notified when alert levels change in your selected regions."
+      },
+      {
+        "title": "📊 Historical Trend Comparison",
+        "description": "Compare current forecasts against previous weeks and seasonal patterns."
+      },
+      {
+        "title": "📥 Data Export",
+        "description": "Download forecast data as CSV or PDF reports."
+      }
+    ]
+  }
+}

@@ -1,9 +1,11 @@
 /**
  * AWARE Health — AlertBadge Component
- * Badge for alert levels: None / Watch / Warning / Emergency.
- * Emergency level pulses with a violet glow to demand clinical attention.
+ * Badge for alert levels. In simple view, shows human-friendly labels.
+ * In detailed view, shows technical labels. Theme-aware.
  */
 
+import { useTranslation } from 'react-i18next'
+import { useViewMode } from '../../contexts/ViewModeContext'
 import type { AlertLevel } from '../../types/forecast'
 
 interface AlertBadgeProps {
@@ -11,15 +13,32 @@ interface AlertBadgeProps {
   size?: 'sm' | 'md' | 'lg'
 }
 
-const CONFIG: Record<AlertLevel, { label: string; color: string; bg: string; icon: string; pulse: boolean }> = {
-  None:      { label: 'No Alert',   color: '#64748b', bg: 'rgba(100,116,139,0.12)', icon: '●',  pulse: false },
-  Watch:     { label: 'Watch',      color: '#f59e0b', bg: 'rgba(245,158,11,0.12)',  icon: '◆',  pulse: false },
-  Warning:   { label: 'Warning',    color: '#ef4444', bg: 'rgba(239,68,68,0.15)',   icon: '▲',  pulse: false },
-  Emergency: { label: 'Emergency',  color: '#a855f7', bg: 'rgba(168,85,247,0.15)',  icon: '⚠',  pulse: true  },
+const CONFIG: Record<AlertLevel, { color: string; bg: string; icon: string; pulse: boolean }> = {
+  None:      { color: '#64748b', bg: 'rgba(100,116,139,0.12)', icon: '●',  pulse: false },
+  Watch:     { color: '#f59e0b', bg: 'rgba(245,158,11,0.12)',  icon: '◆',  pulse: false },
+  Warning:   { color: '#ef4444', bg: 'rgba(239,68,68,0.15)',   icon: '▲',  pulse: false },
+  Emergency: { color: '#a855f7', bg: 'rgba(168,85,247,0.15)',  icon: '⚠',  pulse: true  },
+}
+
+// Map AlertLevel to i18n key suffix
+const ALERT_KEY_MAP: Record<AlertLevel, string> = {
+  None: 'none',
+  Watch: 'watch',
+  Warning: 'warning',
+  Emergency: 'emergency',
 }
 
 export default function AlertBadge({ level, size = 'md' }: AlertBadgeProps) {
+  const { t } = useTranslation()
+  const { isDetailed } = useViewMode()
   const cfg = CONFIG[level] ?? CONFIG['None']
+  const key = ALERT_KEY_MAP[level] ?? 'none'
+
+  // Simple view: "All Clear", "Stay Informed", etc.
+  // Detailed view: "No Alert", "Watch", "Warning", "Emergency"
+  const label = isDetailed
+    ? t(`alert.${key}Detailed`)
+    : t(`alert.${key}`)
 
   const sizeStyles = {
     sm: { padding: '3px 8px',  fontSize: '10px', gap: 4 },
@@ -47,7 +66,7 @@ export default function AlertBadge({ level, size = 'md' }: AlertBadgeProps) {
       }}
     >
       <span style={{ fontSize: sizeStyles.fontSize }}>{cfg.icon}</span>
-      {cfg.label}
+      {label}
     </span>
   )
 }

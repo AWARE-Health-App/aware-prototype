@@ -1,17 +1,17 @@
 /**
  * AWARE Health — ProvinceList Component
  * Scrollable list of provinces with inline risk badges, sorted by severity.
- * Clicking a province fires onSelect with the region_id.
- * Hovering a province fires onHover with the region_id (for map highlight sync).
- *
- * Sort order: Emergency → Warning → Watch → None → Low risk → alphabetical.
+ * Adapts to view mode: simple view hides numeric rate.
+ * Theme-aware and translated.
  */
 
+import { useTranslation } from 'react-i18next'
 import RiskBadge from './RiskBadge'
+import { useTheme } from '../../contexts/ThemeContext'
+import { useViewMode } from '../../contexts/ViewModeContext'
 import type { ForecastRecord, AlertLevel, RiskCategory } from '../../types/forecast'
 
 interface ProvinceListProps {
-  /** Forecast records (all horizons — we'll use horizon=1 for the summary row) */
   records: ForecastRecord[]
   selectedRegionId: string | null
   hoveredRegionId?: string | null
@@ -39,7 +39,11 @@ export default function ProvinceList({
   onSelect,
   onHover,
 }: ProvinceListProps) {
-  // Get the horizon=1 (first forecast month) record per region for summary
+  const { theme } = useTheme()
+  const { isDetailed } = useViewMode()
+  const { t } = useTranslation()
+  const isDark = theme === 'dark'
+
   const regionSummaries = (() => {
     const map = new Map<string, ForecastRecord>()
     for (const r of records) {
@@ -63,13 +67,19 @@ export default function ProvinceList({
         style={{
           padding: '24px 16px',
           textAlign: 'center',
-          color: '#334155',
+          color: isDark ? '#334155' : '#94a3b8',
           fontSize: 12,
         }}
       >
-        No province data available.
+        {t('sidebar.noProvinceData')}
       </div>
     )
+  }
+
+  const RISK_DOTS: Record<RiskCategory, string> = {
+    low: '#10b981',
+    medium: '#f59e0b',
+    high: '#ef4444',
   }
 
   return (
@@ -94,26 +104,43 @@ export default function ProvinceList({
               alignItems: 'center',
               gap: 8,
               background: isActive
-                ? 'rgba(20,184,166,0.15)'
+                ? (isDark ? 'rgba(20,184,166,0.15)' : 'rgba(13,148,136,0.1)')
                 : isHovered
-                ? 'rgba(20,184,166,0.08)'
-                : 'rgba(255,255,255,0.02)',
+                ? (isDark ? 'rgba(20,184,166,0.08)' : 'rgba(13,148,136,0.05)')
+                : (isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.01)'),
               borderColor: isActive
-                ? 'rgba(20,184,166,0.6)'
+                ? (isDark ? 'rgba(20,184,166,0.6)' : 'rgba(13,148,136,0.4)')
                 : isHovered
-                ? 'rgba(20,184,166,0.35)'
-                : 'rgba(255,255,255,0.05)',
+                ? (isDark ? 'rgba(20,184,166,0.35)' : 'rgba(13,148,136,0.2)')
+                : (isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)'),
               transform: isHovered ? 'translateX(2px)' : 'none',
               transition: 'all 0.15s ease',
             }}
           >
+            {/* Simple view: colored risk dot */}
+            {!isDetailed && (
+              <span
+                style={{
+                  width: 8,
+                  height: 8,
+                  borderRadius: '50%',
+                  background: RISK_DOTS[r.risk_category] ?? '#64748b',
+                  flexShrink: 0,
+                }}
+              />
+            )}
+
             {/* Province name */}
             <span
               style={{
                 flex: 1,
                 fontSize: 12,
                 fontWeight: isActive || isHovered ? 600 : 400,
-                color: isActive ? '#5eead4' : isHovered ? '#cbd5e1' : '#94a3b8',
+                color: isActive
+                  ? (isDark ? '#5eead4' : '#0d9488')
+                  : isHovered
+                  ? (isDark ? '#cbd5e1' : '#334155')
+                  : (isDark ? '#94a3b8' : '#64748b'),
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
                 whiteSpace: 'nowrap',
@@ -123,17 +150,19 @@ export default function ProvinceList({
               {r.region_name}
             </span>
 
-            {/* Calibrated median value */}
-            <span
-              style={{
-                fontSize: 11,
-                color: isActive ? '#5eead4' : '#475569',
-                fontFamily: 'JetBrains Mono, monospace',
-                flexShrink: 0,
-              }}
-            >
-              {r.forecast_calibrated_median.toFixed(3)}
-            </span>
+            {/* Detailed view: calibrated median value */}
+            {isDetailed && (
+              <span
+                style={{
+                  fontSize: 11,
+                  color: isActive ? (isDark ? '#5eead4' : '#0d9488') : (isDark ? '#475569' : '#94a3b8'),
+                  fontFamily: 'JetBrains Mono, monospace',
+                  flexShrink: 0,
+                }}
+              >
+                {r.forecast_calibrated_median.toFixed(3)}
+              </span>
+            )}
 
             {/* Risk badge — compact */}
             <RiskBadge risk={r.risk_category} size="sm" />

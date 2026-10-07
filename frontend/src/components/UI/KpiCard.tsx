@@ -1,23 +1,18 @@
 /**
  * AWARE Health — KpiCard Component
  * Single-value stat card for the dashboard KPI row.
- * Shows a label, big value, optional sub-label, and an accent color.
- *
- * Used to surface at-a-glance clinical information:
- *   - Calibrated median incidence rate
- *   - Risk probability breakdown
- *   - PI95 uncertainty range
- *   - Trend signal
+ * Theme-aware: adapts colors based on light/dark mode.
  */
 
 import type { ReactNode } from 'react'
+import { useTheme } from '../../contexts/ThemeContext'
 
 interface KpiCardProps {
   label: string
   value: ReactNode
   sub?: string
-  accent?: string     // Hex color for the top border accent
-  icon?: string       // Emoji or single character icon
+  accent?: string
+  icon?: string
   className?: string
 }
 
@@ -29,6 +24,9 @@ export default function KpiCard({
   icon,
   className = '',
 }: KpiCardProps) {
+  const { theme } = useTheme()
+  const isDark = theme === 'dark'
+
   return (
     <div
       className={`kpi-card glass-card rounded-xl p-4 flex flex-col gap-2 min-w-0 ${className}`}
@@ -36,7 +34,6 @@ export default function KpiCard({
         borderTop: `2px solid ${accent}`,
       }}
     >
-      {/* Label row */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
         {icon && (
           <span style={{ fontSize: 14, lineHeight: 1 }}>{icon}</span>
@@ -47,7 +44,7 @@ export default function KpiCard({
             fontWeight: 600,
             letterSpacing: '0.08em',
             textTransform: 'uppercase',
-            color: '#64748b',
+            color: isDark ? '#64748b' : '#94a3b8',
             whiteSpace: 'nowrap',
             overflow: 'hidden',
             textOverflow: 'ellipsis',
@@ -57,7 +54,6 @@ export default function KpiCard({
         </span>
       </div>
 
-      {/* Main value */}
       <div
         style={{
           fontSize: 22,
@@ -71,12 +67,11 @@ export default function KpiCard({
         {value}
       </div>
 
-      {/* Sub-label */}
       {sub && (
         <div
           style={{
             fontSize: 11,
-            color: '#475569',
+            color: isDark ? '#475569' : '#94a3b8',
             marginTop: -2,
           }}
         >

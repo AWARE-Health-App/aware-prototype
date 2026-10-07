@@ -1,0 +1,186 @@
+{
+  "app": {
+    "title": "AWARE Health",
+    "subtitle": "腹瀉疾病早期預警系統"
+  },
+  "header": {
+    "live": "即時"
+  },
+  "country": {
+    "VN": "越南",
+    "TW": "臺灣",
+    "NP": "尼泊爾"
+  },
+  "theme": {
+    "toLight": "切換至淺色主題",
+    "toDark": "切換至深色主題"
+  },
+  "language": {
+    "select": "變更語言"
+  },
+  "sidebar": {
+    "countries": "國家",
+    "provinces": "省份",
+    "counties": "縣市",
+    "sortedBySeverity": "依嚴重程度排序",
+    "selectCountry": "請在上方選擇國家",
+    "noProvinceData": "無地區資料。",
+    "allRegionsNominal": "所有地區正常",
+    "generated": "更新時間：",
+    "pi95Coverage": "PI95 覆蓋率："
+  },
+  "viewMode": {
+    "simple": "簡易",
+    "detailed": "詳細"
+  },
+  "risk": {
+    "low": "低風險",
+    "medium": "中度風險",
+    "high": "高風險",
+    "noData": "無資料",
+    "lowShort": "低",
+    "mediumShort": "中",
+    "highShort": "高"
+  },
+  "alert": {
+    "none": "一切正常",
+    "watch": "請留意資訊",
+    "warning": "請採取預防措施",
+    "emergency": "緊急 — 請尋求指引",
+    "noneDetailed": "無警報",
+    "watchDetailed": "注意",
+    "warningDetailed": "警告",
+    "emergencyDetailed": "緊急"
+  },
+  "kpiDetailed": {
+    "calibratedRate": "校準發生率",
+    "calibratedRateSub": "每十萬人（PI50 中點）",
+    "riskCategory": "風險等級",
+    "horizon": "預測期",
+    "alertLevel": "警報等級",
+    "issued": "發布",
+    "pi95Range": "PI95 區間",
+    "pi95RangeSub": "95% 預測區間",
+    "probHighRisk": "高風險機率",
+    "med": "中",
+    "low": "低",
+    "trendSignal": "趨勢訊號",
+    "stable": "穩定",
+    "target": "目標"
+  },
+  "kpiSimple": {
+    "riskLevel": "風險等級",
+    "riskSub": "依據疾病預測模型",
+    "alertStatus": "警報狀態",
+    "alertSubNone": "無需特別行動",
+    "alertSubWatch": "請關注當地衛生資訊",
+    "alertSubWarning": "請遵循衛生機關指引",
+    "alertSubEmergency": "請立即聯繫當地醫療機構",
+    "forecastPeriod": "預測期間",
+    "periodRange": "{{start}} 至 {{end}}",
+    "periodSub": "預測時間範圍"
+  },
+  "map": {
+    "risk": "風險",
+    "low": "低",
+    "medium": "中",
+    "high": "高",
+    "noData": "無資料",
+    "clickToExplore": "點擊查看",
+    "viewingRegions": "正在檢視地區"
+  },
+  "chart": {
+    "selectCountry": "請選擇國家以開始",
+    "countriesList": "越南 · 臺灣 · 尼泊爾",
+    "selectProvince": "請從地圖或側欄選擇地區",
+    "more": "另有 {{count}} 個",
+    "noData": "此地區無預測資料。",
+    "targetPeriod": "預測期間",
+    "incidenceRate": "發生率（每十萬人）",
+    "incidenceRateSimple": "每十萬人病例數",
+    "calibratedMedian": "校準中位數",
+    "expected": "預期發生率",
+    "actualRate": "實際發生率（測試）",
+    "pi95": "95% 預測區間",
+    "pi50": "50% 預測區間",
+    "likelyRange": "可能範圍",
+    "possibleRange": "潛在範圍",
+    "thresholdLow": "低",
+    "thresholdHigh": "高",
+    "footnote": "主線：校準中位數（PI50 中點，已校正偏差）· 陰影：PI50 與 PI95 · 風險區：模型門檻"
+  },
+  "loading": {
+    "forecast": "正在載入預測資料...",
+    "provinces": "正在載入地區..."
+  },
+  "error": {
+    "failedToLoad": "預測資料載入失敗",
+    "unknown": "未知錯誤"
+  },
+  "whatsNew": {
+    "title": "最新消息",
+    "subtitle": "AWARE Health 最新更新",
+    "close": "關閉",
+    "comingSoon": "即將推出",
+    "new": "新",
+    "soon": "即將",
+    "entries": [
+      {
+        "date": "2026-10-07",
+        "title": "🚀 AWARE v2 — 人人易用",
+        "description": "我們迄今最大的更新：對大眾清晰易懂，對醫療人員功能完整。",
+        "bullets": [
+          "簡易與詳細檢視 — 預設顯示易懂摘要，需要時查看完整數據",
+          "以淺白語言呈現警報，例如「請採取預防措施」",
+          "支援英文、越南文、繁體中文與尼泊爾文",
+          "淺色與深色主題 — 圖表與地圖自動調整",
+          "全新「最新消息」面板，搶先預告即將推出的功能"
+        ]
+      },
+      {
+        "date": "2026-10-07",
+        "title": "✨ 優化與修正",
+        "description": "小細節，大不同。",
+        "bullets": [
+          "穩定的地圖圖資，不再需要 API 金鑰",
+          "兩種主題的可讀性與對比度皆已提升",
+          "地圖標籤、圖表與圖例已完整翻譯",
+          "語言選單與面板一律顯示於地圖上方"
+        ]
+      },
+      {
+        "date": "2026-08-10",
+        "title": "🗺️ 真實地理邊界",
+        "description": "省份與縣市依實際邊界著色。"
+      },
+      {
+        "date": "2026-08-10",
+        "title": "🇻🇳 越南全境覆蓋",
+        "description": "涵蓋全部 63 個省市的預測。"
+      },
+      {
+        "date": "2026-08-03",
+        "title": "🏥 首次發布",
+        "description": "提供越南、臺灣與尼泊爾的預測。"
+      }
+    ],
+    "upcoming": [
+      {
+        "title": "📱 行動裝置版面",
+        "description": "完整支援手機與平板的響應式設計。"
+      },
+      {
+        "title": "🔔 推播通知",
+        "description": "當所選地區的警報等級變化時即時通知。"
+      },
+      {
+        "title": "📊 歷史趨勢比較",
+        "description": "將目前預測與過去數週及季節性模式比較。"
+      },
+      {
+        "title": "📥 資料匯出",
+        "description": "以 CSV 或 PDF 報告下載預測資料。"
+      }
+    ]
+  }
+}

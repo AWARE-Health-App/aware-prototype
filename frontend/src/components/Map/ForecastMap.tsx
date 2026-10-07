@@ -14,6 +14,7 @@ import { MapContainer, TileLayer, CircleMarker, Tooltip, useMap } from 'react-le
 import { useEffect } from 'react'
 import CountryChoropleth from './CountryChoropleth'
 import type { ForecastRecord } from '../../types/forecast'
+import { useTheme } from '../../contexts/ThemeContext'
 
 const COUNTRY_PINS = [
   { code: 'VN', name: 'Vietnam', lat: 16.0, lng: 107.8, issueDate: '2026-W31' },
@@ -67,6 +68,9 @@ export default function ForecastMap({
   alertByCountry = {},
   forecastByRegionName,
 }: ForecastMapProps) {
+  const { theme } = useTheme()
+  const isDark = theme === 'dark'
+  
   const showChoropleth = !!selectedCountry &&
     CHOROPLETH_COUNTRIES.has(selectedCountry) &&
     !!forecastByRegionName
@@ -76,14 +80,13 @@ export default function ForecastMap({
       center={[18, 100]}
       zoom={4}
       className="w-full h-full"
-      style={{ background: '#030712', borderRadius: 12 }}
+      style={{ background: isDark ? '#030712' : '#e2e8f0', borderRadius: 12 }}
       scrollWheelZoom
       zoomControl={false}
     >
       <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
-        url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-        subdomains="abcd"
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         maxZoom={19}
       />
 
@@ -139,7 +142,7 @@ export default function ForecastMap({
             >
               <Tooltip direction="top" offset={[0, -12]} permanent={!dimmed} opacity={dimmed ? 0.4 : 1}>
                 <div style={{ textAlign: 'center', minWidth: 80 }}>
-                  <div style={{ fontWeight: 700, fontSize: 12, color: '#f1f5f9' }}>{pin.name}</div>
+                  <div style={{ fontWeight: 700, fontSize: 12 }}>{pin.name}</div>
                   {alertLevel && alertLevel !== 'None' ? (
                     <div
                       style={{
@@ -153,7 +156,7 @@ export default function ForecastMap({
                       {alertLevel}
                     </div>
                   ) : (
-                    <div style={{ fontSize: 10, marginTop: 2, color: '#475569' }}>
+                    <div style={{ fontSize: 10, marginTop: 2, opacity: 0.7 }}>
                       {isSelected && showChoropleth ? 'Viewing regions' : 'Click to explore'}
                     </div>
                   )}
