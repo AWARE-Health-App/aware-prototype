@@ -81,24 +81,18 @@ services:
   # The Vite dev server proxies /api/* → backend:8000 (configured in vite.config.ts)
   # ---------------------------------------------------------------------------
   frontend:
-    build:
-      context: ./frontend
-      dockerfile: Dockerfile
-    container_name: aware-frontend
-    ports:
-      - "80:80"
-    environment:
-      - VITE_API_BASE_URL=${VITE_API_BASE_URL:-}  # Empty = use Vite proxy
-      - VITE_BACKEND_URL=${VITE_BACKEND_URL:-http://backend:8000}
-    depends_on:
-      - backend
-    develop:
-      watch:
-        # Hot-reload: sync frontend source changes
-        - action: sync
-          path: ./frontend/src
-          target: /app/src
-
+      build:
+        context: ./frontend
+        dockerfile: Dockerfile
+      container_name: aware-frontend
+      ports:
+        - "80:80"
+      environment:
+        - VITE_API_BASE_URL=/api
+        - VITE_BACKEND_URL=http://backend:8000
+      depends_on:
+        - backend
+      restart: always
 volumes:
   localstack-data:
     driver: local
