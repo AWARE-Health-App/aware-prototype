@@ -25,22 +25,26 @@ jobs:
           npm ci
           npm run build
 
-      - name: Sync files to EC2
-        uses: appleboy/scp-action@v0.1.7
-        with:
-          host: ${{ secrets.EC2_HOST }}
-          username: ${{ secrets.EC2_USERNAME }}
-          key: ${{ secrets.EC2_SSH_KEY }}
-          source: "."
-          target: "~/aware-prototype"
+      - name: Deploy to EC2 via Native Rsync & SSH
+        env:
+          SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+          HOST: ${{ secrets.EC2_HOST }}
+          USER: ${{ secrets.EC2_USERNAME }}
+        run: |
+          # 1. Debug check to ensure secret is populated (prints line count only)
+          if [ -z "$SSH_KEY" ]; then
+            echo "ERROR: EC2_SSH_KEY secret is completely empty!"
+            exit 1
+          fi
 
-      - name: Deploy Docker Compose on EC2
-        uses: appleboy/ssh-action@v1.0.3
-        with:
-          host: ${{ secrets.EC2_HOST }}
-          username: ${{ secrets.EC2_USERNAME }}
-          key: ${{ secrets.EC2_SSH_KEY }}
-          script: |
-            cd ~/aware-prototype
-            docker compose down
-            docker compose up -d --build 
+          # 2. Configure SSH client
+          mkdir -p ~/.ssh
+          printf "%s\n" "$SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts
+
+          # 3. Sync repository files to EC2
+          rsync -avz --exclude '.git' --exclude 'frontend/node_modules' ./ $USER@$HOST:~/aware-prototype
+
+          # 4. Restart Docker Compose on EC2
+          ssh $USER@$HOST "cd ~/aware-prototype && docker compose down && docker compose up -d --build"
