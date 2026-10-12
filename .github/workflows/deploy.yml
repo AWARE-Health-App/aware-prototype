@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - testdeploy
 
 jobs:
   deploy:
