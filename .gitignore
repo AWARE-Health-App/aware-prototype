@@ -15,7 +15,7 @@ __pycache__/
 *.egg-info/
 .venv/
 venv/
-# dist/
+dist/
 build/
 .pytest_cache/
 .mypy_cache/
@@ -26,7 +26,7 @@ coverage.xml
 
 # Node / Frontend
 node_modules/
-# frontend/dist/
+frontend/dist/
 frontend/.vite/
 *.tsbuildinfo
 
