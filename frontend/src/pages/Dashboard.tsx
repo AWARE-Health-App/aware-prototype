@@ -162,7 +162,7 @@ export default function Dashboard() {
   const countryName = COUNTRIES.find((c) => c.code === selectedCountry)?.name ?? ''
 
   // Translated name for display; `countryName` (English) is still used for metadata lookups
-  const countryDisplayName = selectedCountry ? t(`country.${selectedCountry}`, countryName) : ''
+  //const countryDisplayName = selectedCountry ? t(`country.${selectedCountry}`, countryName) : ''
 
   // Colors (contrast-checked against each theme's background)
   const bgMain = isDark ? '#030712' : '#f8fafc'
