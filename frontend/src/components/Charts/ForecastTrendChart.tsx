@@ -10,6 +10,7 @@
  */
 
 import Plot from 'react-plotly.js'
+import type { Data, Annotations } from 'plotly.js'
 import type { ForecastRecord } from '../../types/forecast'
 import { useTheme } from '../../contexts/ThemeContext'
 
@@ -93,7 +94,7 @@ export default function ForecastTrendChart({
   }
 
   // ── Annotations ────────────────────────────────────────────────────
-  const annotations: Partial<Annotation>[] = []
+  const annotations: Partial<Annotations>[] = []
 
   if (threshLow !== null) {
     annotations.push({
@@ -177,10 +178,12 @@ export default function ForecastTrendChart({
   }
 
   const hasActuals = sorted.some((r) => r.actual_rate !== null)
-  const actualTrace = hasActuals
+ const actualTrace: Data | null = hasActuals
     ? {
-        x: xDates, y: sorted.map((r) => r.actual_rate),
-        type: 'scatter', mode: 'lines+markers',
+        x: xDates,
+        y: sorted.map((r) => r.actual_rate),
+        type: 'scatter' as const, // <-- Add 'as const' here
+        mode: 'lines+markers',
         name: 'Actual Rate (test)',
         line: { color: AMBER, width: 2, dash: 'dash' },
         marker: { color: AMBER, size: 7, symbol: 'diamond', line: { color: markerBorderColor, width: 1.5 } },
