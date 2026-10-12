@@ -37,4 +37,5 @@ jobs:
           ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts
           ssh -v -i ~/.ssh/id_ed25519 $USER@$HOST "echo 'SSH Authentication Successful'"
           rsync -avz --exclude '.git' --exclude 'frontend/node_modules' ./ $USER@$HOST:~/aware-prototype
-          ssh $USER@$HOST "cd /home/$USER/aware-prototype && docker compose down -v && docker compose up -d --build"
+          ssh $USER@$HOST "cd /home/$USER/aware-prototype && docker compose down --remove-orphans && docker network prune -f && sudo systemctl restart docker && docker compose up -d --build"
+          ssh $USER@$HOST "cd /home/$USER/aware-prototype && docker compose ps"
