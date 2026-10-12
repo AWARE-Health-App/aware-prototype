@@ -43,4 +43,4 @@ jobs:
           script: |
             cd ~/aware-prototype
             docker compose down
-            docker compose up -d --build
+            docker compose up -d --build 
