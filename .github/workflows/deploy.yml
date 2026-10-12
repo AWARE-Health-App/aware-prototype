@@ -32,19 +32,9 @@ jobs:
           USER: ${{ secrets.EC2_USERNAME }}
         run: |
           mkdir -p ~/.ssh
-          
-          # Decode base64 key into standard SSH key file
           echo "$SSH_KEY_B64" | base64 -d > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
-          
-          # Add EC2 host to known hosts
           ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts
-
-          # Test SSH connection first to verify auth succeeds
           ssh -v -i ~/.ssh/id_ed25519 $USER@$HOST "echo 'SSH Authentication Successful'"
-
-          # Sync repo files to EC2
           rsync -avz --exclude '.git' --exclude 'frontend/node_modules' ./ $USER@$HOST:~/aware-prototype
-
-          # Execute Docker deployment
           ssh $USER@$HOST "cd ~/aware-prototype && docker compose down && docker compose up -d --build"
