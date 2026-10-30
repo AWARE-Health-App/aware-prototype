@@ -1,37 +1,54 @@
 # =============================================================================
-# AWARE Health Forecasting Platform Stack
+# AWARE Health Forecasting Platform — Local Development Stack
 # =============================================================================
-
-version: '3.8'
+# Services:
+#   localstack   → Mocked AWS S3 (bucket: aware-health-forecasts-local)
+#   backend      → FastAPI BFF (port 8000) — waits for LocalStack init scripts
+#   frontend     → React/Vite dev server (port 5173) — proxies /api to backend
+#
+# Usage:
+#   docker compose --env-file .env.local up --build
+#   docker compose down -v          # stop and remove volumes
+# =============================================================================
 
 services:
 
   # ---------------------------------------------------------------------------
   # LocalStack: Mocked AWS services (S3 only for prototype)
+  # The init script at localstack/init-s3.sh runs automatically when
+  # LocalStack is ready. The healthcheck waits until init scripts complete
+  # before declaring the service healthy (used as a gate by `backend`).
   # ---------------------------------------------------------------------------
   localstack:
     image: localstack/localstack:3.8.0
     container_name: aware-localstack
     ports:
-      - "4566:4566"
+      - "4566:4566"           # LocalStack gateway (all AWS service endpoints)
     environment:
-      - AWS_DEFAULT_REGION=${AWS_DEFAULT_REGION:-us-east-1} - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID:-test}
+      - AWS_DEFAULT_REGION=${AWS_DEFAULT_REGION:-us-east-1}
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID:-test}
       - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY:-test}
       - DEBUG=${LOCALSTACK_DEBUG:-0}
     volumes:
+      # Init scripts in ready.d/ run automatically after LocalStack boots
       - ./localstack:/etc/localstack/init/ready.d
+      # Mount seed data so init script can upload it to S3
       - ./data:/data:ro
+      # Persist LocalStack state across restarts (optional)
       - localstack-data:/var/lib/localstack
     healthcheck:
+      # Gate: only healthy AFTER init scripts have fully run (bucket + seeds uploaded)
       test: >
         bash -c "curl -sf http://localhost:4566/_localstack/health | grep -q '\"s3\": \"running\"' || exit 1"
       interval: 5s
       timeout: 5s
-      retries: 24
+      retries: 24          # Up to 2 minutes for init to complete
       start_period: 10s
 
   # ---------------------------------------------------------------------------
   # Backend: FastAPI BFF
+  # Connects to LocalStack S3 via AWS_ENDPOINT_URL env var.
+  # In production, remove AWS_ENDPOINT_URL and real boto3 will route to AWS.
   # ---------------------------------------------------------------------------
   backend:
     build:
@@ -43,45 +60,39 @@ services:
     environment:
       - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID:-test}
       - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY:-test}
-      - AWS_DEFAULT_REGION=${AWS_DEFAULT_REGION:-us-east-1} - AWS_ENDPOINT_URL=http://localstack:4566 - S3_BUCKET_NAME=${S3_BUCKET_NAME:-aware-health-forecasts-local}
+      - AWS_DEFAULT_REGION=${AWS_DEFAULT_REGION:-us-east-1}
+      # Points boto3 at LocalStack; remove this var in production to use real AWS
+      - AWS_ENDPOINT_URL=http://localstack:4566
+      - S3_BUCKET_NAME=${S3_BUCKET_NAME:-aware-health-forecasts-local}
       - CORS_ORIGINS=${CORS_ORIGINS:-["http://localhost:5173"]}
       - LOG_LEVEL=${LOG_LEVEL:-info}
     depends_on:
       localstack:
-        condition: service_healthy
+        condition: service_healthy   # Only start after S3 bucket + seed data are ready
     develop:
       watch:
+        # Hot-reload: sync Python source changes without full rebuild
         - action: sync
           path: ./backend/app
           target: /app/app
 
   # ---------------------------------------------------------------------------
-  # Frontend: Nginx Web Server
+  # Frontend: React + Vite dev server
+  # The Vite dev server proxies /api/* → backend:8000 (configured in vite.config.ts)
   # ---------------------------------------------------------------------------
   frontend:
-    build:
-      context: ./frontend
-      dockerfile: Dockerfile
-    container_name: aware-frontend
-    ports:
-      - "80:80"
-      - "443:443"
-    volumes:
-      - ./frontend/nginx.conf:/etc/nginx/conf.d/default.conf:ro
-      - certbot-etc:/etc/letsencrypt
-      - certbot-var:/var/www/certbot
-    environment:
-      - VITE_API_BASE_URL=/api
-      - VITE_BACKEND_URL=http://backend:8000
-    depends_on:
-      - backend
-    restart: always
-
-  # ---------------------------------------------------------------------------
-  # Certbot: Automatic Let's Encrypt SSL Renewals
-  # ---------------------------------------------------------------------------
-  certbot:
-    image: certbot/certbot
-    container_name: aware-certbot
-    volumes:
-      - certbot-etc:/etc/letsencrypt
+      build:
+        context: ./frontend
+        dockerfile: Dockerfile
+      container_name: aware-frontend
+      ports:
+        - "80:80"
+      environment:
+        - VITE_API_BASE_URL=/api
+        - VITE_BACKEND_URL=http://backend:8000
+      depends_on:
+        - backend
+      restart: always
+volumes:
+  localstack-data:
+    driver: local
